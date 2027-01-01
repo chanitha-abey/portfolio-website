@@ -3,7 +3,6 @@ import Image from "next/image";
 import "./links.css";
 import { bioLinks, iconRow, type BioLink, type LinkIcon } from "@/content/links";
 import { profile } from "@/content/profile";
-import { MeanderBorder } from "@/components/meander/Meander";
 import { GitHubIcon, GlobeIcon, InstagramIcon, LinkedInIcon, SnapchatIcon, TikTokIcon } from "@/components/ui/icons";
 import { pageMetadata } from "@/lib/seo";
 
@@ -80,8 +79,6 @@ export default function LinksPage() {
             ))}
           </ul>
         </nav>
-
-        <MeanderBorder periods={9} still className="lk-key" />
       </div>
     </main>
   );

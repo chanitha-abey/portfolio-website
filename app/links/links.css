@@ -97,6 +97,18 @@ html:has(.lk) .contours {
   height: 26px;
 }
 
+/* White whatever the browser adds: an extension or a built-in dark mode can
+   set fill on every icon, which turned these grey. */
+.lk svg[fill="currentColor"],
+.lk svg[fill="currentColor"] * {
+  fill: currentColor !important;
+}
+.lk svg[fill="none"],
+.lk svg[fill="none"] * {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
 .lk-list {
   display: grid;
   gap: 12px;
@@ -149,15 +161,6 @@ html:has(.lk) .contours {
   width: 32px;
   height: 32px;
   object-fit: contain;
-}
-
-.lk-key {
-  display: block;
-  width: 180px;
-  margin: auto auto 0;
-  padding-top: 40px;
-  box-sizing: content-box;
-  --accent: var(--cobalt-light); /* the line, see .meander */
 }
 
 @media (hover: hover) {
