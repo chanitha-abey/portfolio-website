@@ -50,7 +50,7 @@ export default function LinksPage() {
       <div className="lk-card">
         <header className="lk-head">
           <span className="lk-avatar">
-            <Image src="/images/generated/photos/portrait.jpg" alt="" width={828} height={816} sizes="128px" preload />
+            <Image src="/images/portrait.jpg" alt="" width={1320} height={1301} sizes="128px" preload />
           </span>
           <h1 className="lk-name">{profile.name}</h1>
           <ul className="lk-row" aria-label="Profiles">
