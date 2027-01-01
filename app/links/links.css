@@ -1,0 +1,204 @@
+/* /links only. Imported by its page, not the layout, and every class starts
+   lk-, so nothing here can reach another page. Always dark, whichever theme
+   the visitor chose on the site. Not in a layer: it has to beat the html
+   ground in globals.css. :not(:has(main)) is this page before its content has
+   arrived, so a slow load never shows the white of Day first. */
+html:not(:has(main)),
+html:has(.lk) {
+  background: #060a18; /* --lk-ground, which is not set up here */
+  transition: none; /* the site fades its ground between themes */
+  color-scheme: dark;
+}
+html:has(.lk) .contours {
+  display: none;
+}
+
+.lk {
+  --lk-radius: 16px;
+  --lk-ground: #060a18; /* near-black navy */
+  --lk-dither: #0c1535; /* the pattern on it */
+  --lk-btn: #13214f; /* rich navy */
+  --lk-btn-press: #1c2e68; /* hover and pressed: a step lighter */
+  --lk-line: rgb(140 158 230 / 0.2); /* a hairline, so the buttons hold their edge */
+  --accent: #ffffff; /* the focus ring */
+  min-height: calc(100 * var(--vh-l));
+  color: #ffffff;
+}
+.lk-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  padding: max(56px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+  background: var(--lk-ground);
+  overflow: clip;
+}
+/* The dither, faded out towards the bottom. One cell is 3 CSS px. */
+.lk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lk-dither);
+  -webkit-mask: url("/images/textures/links-dither.png") 50% 0 / 600px 960px repeat;
+  mask: url("/images/textures/links-dither.png") 50% 0 / 600px 960px repeat;
+  image-rendering: pixelated;
+}
+.lk-card::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, var(--lk-ground) 92%);
+}
+
+.lk-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lk-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.lk-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  transform-origin: 50% 78%;
+}
+.lk-name {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 8.4vw, 2.25rem);
+  line-height: 1.1;
+}
+.lk-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.lk-row a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.lk-row-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.lk-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.lk-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 8px 64px;
+  border-radius: var(--lk-radius);
+  background: var(--lk-btn);
+  box-shadow: inset 0 0 0 1px var(--lk-line);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.lk-btn:active {
+  background: var(--lk-btn-press);
+  transform: scale(0.985);
+}
+.lk-icon,
+.lk-logo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lk-icon {
+  left: 20px;
+  width: 24px;
+  height: 24px;
+}
+/* The three project logos, on black so they all stand out the same. */
+.lk-logo {
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--lk-radius) - 6px);
+  background: var(--obsidian);
+}
+.lk-logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.lk-key {
+  display: block;
+  width: 180px;
+  margin: auto auto 0;
+  padding-top: 40px;
+  box-sizing: content-box;
+  --accent: var(--cobalt-light); /* the line, see .meander */
+}
+
+@media (hover: hover) {
+  .lk-row a {
+    transition: color 160ms var(--ease);
+  }
+  .lk-row a:hover {
+    color: var(--cobalt-light);
+  }
+  .lk-btn:hover {
+    background: var(--lk-btn-press);
+  }
+}
+/* Wider than a phone: the page becomes a card on black, like Linktree's. */
+@media (min-width: 640px) {
+  html:not(:has(main)),
+  html:has(.lk) {
+    background: var(--obsidian);
+  }
+  .lk {
+    padding: 48px 24px;
+  }
+  .lk-card {
+    width: 100%;
+    max-width: 580px;
+    min-height: calc(100 * var(--vh-l) - 96px);
+    margin-inline: auto;
+    padding-inline: 32px;
+    border-radius: 28px;
+    box-shadow: 0 0 0 1px var(--lk-line);
+  }
+  .lk-name {
+    font-size: 2rem; /* one line */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-btn,
+  .lk-row a {
+    transition: none;
+  }
+  .lk-btn:active {
+    transform: none;
+  }
+}

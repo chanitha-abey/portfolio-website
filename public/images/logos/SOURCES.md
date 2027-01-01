@@ -29,3 +29,6 @@ Originals are kept in `assets-src/logos/`. `pnpm assets:process logos` writes th
 | `vanderbilt` | Vanderbilt University (certification issuer) | Wikimedia Commons, `File:Vanderbilt University logo.svg`, public domain | Rasterised to a 192 px tall PNG: the SVG is 335 KB of traced paths |
 | `duke` | Duke University (certification issuer) | Wikimedia Commons, `File:Duke University logo.svg`, public domain | |
 | `jhu` | Johns Hopkins University (certification issuer) | Wikimedia Commons, `File:Johns Hopkins University logo.png`, public domain | |
+| `opti5-light` | Opti5 Labs | `assets-src/logos/opti5.png` (see `opti5`) | For `/links`, on black: the original pale lettering, trimmed and resized to 192 px tall |
+| `yarnos` | YarnOS | yarn-os.com, `assets.yarn-os.com/logo-yos-icon.webp` | For `/links`. Trimmed and resized to 192 px tall |
+| `optilearn` | OptiLearn | opti-learn.com, `/logos/icon-128.webp` | For `/links`. Small original (128 px): trimmed, never enlarged |

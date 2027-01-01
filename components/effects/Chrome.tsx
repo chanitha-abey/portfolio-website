@@ -155,7 +155,7 @@ function useGroundContours(pathname: string) {
   }, [pathname]);
 }
 
-/** Route-aware global chrome. /cv gets no grain, no cursor, no sound prompt and no Oracle. */
+/** Route-aware global chrome. /cv gets no grain, no cursor, no sound prompt and no Oracle; nor does /links. */
 export function Chrome() {
   const pathname = usePathname();
   const isCv = pathname === "/cv";
@@ -173,7 +173,7 @@ export function Chrome() {
     console.log(GREETING);
   }, []);
 
-  if (isCv) return null;
+  if (isCv || pathname === "/links") return null;
   return (
     <>
       <div className="grain" aria-hidden="true" />
