@@ -47,6 +47,7 @@ Working copies go to `assets-src/art/{key}.jpg` (2400 px on the long side by def
 | logos | Colour file plus a mono mask whose alpha follows the ink | `public/images/logos/`, `content/logos.json` |
 | texture | A Bayer 4×4 dither of `temple-band`, for background use only | `public/images/textures/dither-temple.webp` |
 | contour field | `pnpm assets:textures`: isolines of a smooth periodic noise field, as one seamless 1200 px tile | `public/images/textures/contours.svg` |
+| `/links` ground | `pnpm assets:textures links`: tall flowing blotches of one-colour dither, like a halftone print, as one seamless 200 × 320 px tile drawn at 3 CSS px a cell | `public/images/textures/links-dither.png` |
 
 `content/assets.manifest.json` lists every art key with its alt text, size and file stems. `lib/assets.ts` reads it, and `components/effects/Art.tsx` renders each piece as a CSS background through `image-set()` (AVIF, then WebP, at 1x and 2x). Day and Night switch with `[data-theme]`, so a visitor downloads only the active theme's file.
 

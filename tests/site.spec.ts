@@ -206,8 +206,9 @@ test("the CV is downloadable and the award letters are removed @mobile", async (
 });
 
 test("no page shows a phone number or links to one @mobile", async ({ page, request }) => {
-  for (const path of ["/", "/cv", "/privacy", "/llms.txt", ...slugs.map((s) => `/work/${s}`)]) {
-    const html = await (await request.get(path)).text();
+  for (const path of ["/", "/cv", "/privacy", "/links", "/llms.txt", ...slugs.map((s) => `/work/${s}`)]) {
+    // Without the icons' path data: a run of coordinates can look like a mobile number.
+    const html = (await (await request.get(path)).text()).replace(/"M\d[\d\sa-z.,-]*/gi, "");
     expect(html, path).not.toMatch(SRI_LANKAN_MOBILE);
     expect(html, path).not.toMatch(/["'\s]tel:/i);
   }

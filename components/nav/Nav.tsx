@@ -137,6 +137,9 @@ export function Nav() {
 
   const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
+  // /links is a page of its own, with no site chrome.
+  if (pathname === "/links") return null;
+
   return (
     <>
       <header

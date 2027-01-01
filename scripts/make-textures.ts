@@ -1,7 +1,7 @@
 /**
  * Build-time textures, so the browser never runs a filter or a noise loop.
  *
- *   pnpm assets:textures [grain] [clouds] [contours]   (no argument: all three)
+ *   pnpm assets:textures [grain] [clouds] [contours] [links]   (no argument: all four)
  *
  * grain     public/images/textures/grain.webp: the site-wide moving grain
  *           (BRIEF-v2.1 1A). Six 256 px tiles of one-pixel monochrome specks in
@@ -343,12 +343,45 @@ function mix(a: Rgb, b: Rgb, t: number): Rgb {
   return [0, 1, 2].map((i) => Math.round(a[i] + (b[i] - a[i]) * t)) as Rgb;
 }
 
+/**
+ * links     public/images/textures/links-dither.png: the ground of /links. Tall
+ *           flowing blotches of one-colour dither, like a halftone print. One
+ *           pixel per cell; links.css draws it at 3 CSS px a cell, pixelated.
+ */
+async function linksDither() {
+  const W = 200, H = 320;
+  const rand = rng(2201);
+  const waves: { m: number; n: number; a: number; p: number }[] = [];
+  for (let m = -5; m <= 5; m++)
+    for (let n = 0; n <= 3; n++) {
+      if (n === 0 && m <= 0) continue;
+      waves.push({ m, n, a: (0.6 + rand() * 0.8) / Math.pow(Math.hypot(m * 0.7, n * 1.6), 1.1), p: rand() * Math.PI * 2 });
+    }
+  const v = new Float64Array(W * H);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++)
+      for (const w of waves) v[y * W + x] += w.a * Math.sin(2 * Math.PI * ((w.m * x) / W + (w.n * y) / H) + w.p);
+  const sd = Math.sqrt(v.reduce((t, a) => t + a * a, 0) / v.length);
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const px = Buffer.alloc(W * H * 4);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const tone = 0.5 + v[y * W + x] / sd / 1.1;
+      const on = tone > (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
+      px.set([255, 255, 255, on ? 255 : 0], (y * W + x) * 4);
+    }
+  const out = path.join(OUT, "textures", "links-dither.png");
+  const { size } = await sharp(px, { raw: { width: W, height: H, channels: 4 } }).png({ palette: true, colours: 2, compressionLevel: 9 }).toFile(out);
+  console.log(`textures/links-dither.png: ${(size / 1024).toFixed(1)} KB`);
+}
+
 async function main() {
   const only = process.argv.slice(2);
   const want = (k: string) => !only.length || only.includes(k);
   if (want("grain")) await grain();
   if (want("clouds")) for (const [i, b] of BANKS.entries()) await cloudBank(b, i);
   if (want("contours")) contours();
+  if (want("links")) await linksDither();
 }
 
 main();
