@@ -66,7 +66,7 @@ test("sitemap pages expose their metadata and structured data in server HTML", a
           familyName: "Abeygunawardena",
           sameAs: expect.arrayContaining([
             "https://www.linkedin.com/in/chanitha-abeygunawardena/",
-            "https://github.com/ChanithaAbey",
+            "https://github.com/chanitha-abey",
           ]),
         });
         expect(person).not.toHaveProperty("telephone");

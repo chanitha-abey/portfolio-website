@@ -9,7 +9,7 @@ export type BioLink = { label: string; href: string } & ({ icon: LinkIcon } | { 
 export const bioLinks: BioLink[] = [
   { label: "Website", href: "/", icon: "website" },
   { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" },
-  { label: "GitHub", href: "https://github.com/chanitha-abey", icon: "github" },
+  { label: "GitHub", href: profile.links.github, icon: "github" },
   { label: "Instagram", href: "https://www.instagram.com/chanitha.abey/", icon: "instagram" },
   { label: "Snapchat", href: "https://www.snapchat.com/add/chanitha.abey", icon: "snapchat" },
   { label: "TikTok", href: "https://www.tiktok.com/@chanitha.abey", icon: "tiktok" },

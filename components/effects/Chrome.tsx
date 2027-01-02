@@ -16,7 +16,7 @@ const GREETING = `
   --- * ---
      \\|/
       '
-Hello, engineer. The source is at github.com/ChanithaAbey. Say hi: chanitha.abey22@gmail.com`;
+Hello, engineer. The source is at github.com/chanitha-abey. Say hi: chanitha.abey22@gmail.com`;
 
 let greeted = false;
 

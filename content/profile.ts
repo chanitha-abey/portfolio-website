@@ -13,7 +13,7 @@ export const profile = {
   email: "chanitha.abey22@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/chanitha-abeygunawardena/",
-    github: "https://github.com/ChanithaAbey",
+    github: "https://github.com/chanitha-abey",
     cal: "https://cal.com/chanitha/30min",
     opti5: "https://opti5labs.com",
   },
