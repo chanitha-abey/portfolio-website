@@ -320,19 +320,19 @@ export const otherProjects: OtherProject[] = [
     name: "ICC T20 World Cup 2026 Predictor",
     meta: "2026 · Python · ML",
     line: "Picked the winner, 3 of 4 semi-finalists, 7 of 8 Super 8 teams and 73% of group-stage results.",
-    href: "https://github.com/ChanithaAbey/ICC-Mens-T20-World-Cup-Predictor",
+    href: "https://github.com/chanitha-abey/ICC-Mens-T20-World-Cup-Predictor",
   },
   {
     name: "GymBro",
     meta: "Computer vision · XGBoost",
     line: "Bicep-curl form analysis with YOLOv8 pose and OpenCV: 91% accuracy on 380+ reps across 4 camera angles.",
-    href: "https://github.com/ChanithaAbey/GymBro",
+    href: "https://github.com/chanitha-abey/GymBro",
   },
   {
     name: "AI Agent for Stock Analysis",
     meta: "LLaMA 3 · Python",
     line: "A year of prices for 10,000+ equities linked to the news, with Buy, Sell or Hold summaries.",
-    href: "https://github.com/ChanithaAbey/AI-Agent-for-Stock-Prediction",
+    href: "https://github.com/chanitha-abey/AI-Agent-for-Stock-Prediction",
   },
   {
     name: "Open source",
@@ -348,13 +348,13 @@ export const otherProjects: OtherProject[] = [
     name: "Breast Cancer Detection",
     meta: "2025 · scikit-learn",
     line: "Logistic regression that classifies tumours as malignant or benign from 30 diagnostic features.",
-    href: "https://github.com/ChanithaAbey/Breast_Cancer_Detection_ML",
+    href: "https://github.com/chanitha-abey/Breast_Cancer_Detection_ML",
   },
   {
     name: "TopGun Infinite",
     meta: "2025 · Python · Pygame",
     line: "A retro aerial shooter: dodge the missiles, three difficulty levels, sound effects and a saved high score.",
-    href: "https://github.com/ChanithaAbey/TopGun-Infinite-Game",
+    href: "https://github.com/chanitha-abey/TopGun-Infinite-Game",
   },
   {
     name: "EcoLoop",

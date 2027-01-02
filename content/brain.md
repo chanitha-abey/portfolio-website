@@ -49,9 +49,9 @@ Featured projects:
 - **QuantLib fix** (Aug 2026, C++): two American option pricing bugs, merged as PR #2739. [Case study](/work/quantlib)
 
 Other projects:
-- **ICC T20 World Cup 2026 Predictor** (Jan to Feb 2026): picked the winner, 3 of 4 semi-finalists, 7 of 8 Super 8 teams and 73% of group results. [Code](https://github.com/ChanithaAbey/ICC-Mens-T20-World-Cup-Predictor)
-- **GymBro** (Dec 2025 to Feb 2026): bicep-curl form checking for people who train without a coach. Catches elbow drift and half reps with a colour-coded overlay; 91% accurate over 380+ reps, 23 bicep curl variations and 4 camera angles. [Code](https://github.com/ChanithaAbey/GymBro)
-- **AI Agent for Stock Analysis** (Jun to Jul 2025): Buy, Sell or Hold summaries for 10,000+ equities from prices and news. [Code](https://github.com/ChanithaAbey/AI-Agent-for-Stock-Prediction)
+- **ICC T20 World Cup 2026 Predictor** (Jan to Feb 2026): picked the winner, 3 of 4 semi-finalists, 7 of 8 Super 8 teams and 73% of group results. [Code](https://github.com/chanitha-abey/ICC-Mens-T20-World-Cup-Predictor)
+- **GymBro** (Dec 2025 to Feb 2026): bicep-curl form checking for people who train without a coach. Catches elbow drift and half reps with a colour-coded overlay; 91% accurate over 380+ reps, 23 curl variations and 4 camera angles. [Code](https://github.com/chanitha-abey/GymBro)
+- **AI Agent for Stock Analysis** (Jun to Jul 2025): Buy, Sell or Hold summaries for 10,000+ equities from prices and news. [Code](https://github.com/chanitha-abey/AI-Agent-for-Stock-Prediction)
 - **CryoSync** (team leader, Jan to Apr 2025): AI and IoT supermarket fridges against food waste and energy use; the only foundation project picked for CuttingEdge.
 - **EcoLoop** (team leader): a student platform for responsible consumption.
 - **Breast Cancer Detection**, **TopGun Infinite** (Pygame), **Enterprise Food Delivery App** (Spring Boot), **Flight Data Analysis and Visualisation** and **War Game**: smaller builds.
@@ -100,4 +100,4 @@ Open source, since Aug 2026: merged in QuantLib and **Kubernetes** (a misspelt l
 
 # Reaching him
 
-[chanitha.abey22@gmail.com](mailto:chanitha.abey22@gmail.com); for Opti5 Labs work, [chanitha@opti5labs.com](mailto:chanitha@opti5labs.com). [Book a 30 minute call](https://cal.com/chanitha/30min). [LinkedIn](https://www.linkedin.com/in/chanitha-abeygunawardena/), [GitHub](https://github.com/ChanithaAbey), [CV as a PDF](/chanitha-cv.pdf), [one-page CV](/cv), and the form in the [Contact section](/#contact).
+[chanitha.abey22@gmail.com](mailto:chanitha.abey22@gmail.com); for Opti5 Labs work, [chanitha@opti5labs.com](mailto:chanitha@opti5labs.com). [Book a 30 minute call](https://cal.com/chanitha/30min). [LinkedIn](https://www.linkedin.com/in/chanitha-abeygunawardena/), [GitHub](https://github.com/chanitha-abey), [CV as a PDF](/chanitha-cv.pdf), [one-page CV](/cv), and the form in the [Contact section](/#contact).
